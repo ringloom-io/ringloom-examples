@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+# storagePath and group must match broker.storage.path and broker.group.name.
+ringloom:
+  service:
+    name: trade-subscriber
+    storagePath: /tmp/ringloom-examples/storage
+    group: examples
+  serializers:
+    default: fory
+  topics:
+    enabled: true

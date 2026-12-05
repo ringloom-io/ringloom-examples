@@ -17,7 +17,16 @@ dependencies {
     testRuntimeOnly(libs.junitPlatformLauncher)
 }
 
-val samples = listOf(":quickstart:receiver", ":quickstart:sender")
+val samples = listOf(
+    ":quickstart:receiver",
+    ":quickstart:sender",
+    ":request-response:quote-service",
+    ":request-response:quote-client",
+    ":topics:publisher",
+    ":topics:subscriber",
+    ":kv-store:writer",
+    ":kv-store:reader",
+)
 
 @Suppress("UNCHECKED_CAST")
 val brokerBinary = rootProject.extra["ringloomBrokerBinary"] as Provider<RegularFile>

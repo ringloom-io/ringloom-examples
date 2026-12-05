@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# storagePath and group must match broker.storage.path and broker.group.name.
+ringloom:
+  service:
+    name: price-writer
+    storagePath: /tmp/ringloom-examples/storage
+    group: examples
+  serializers:
+    default: fory
+  kv:
+    enabled: true
+    stores:
+      prices:
+        # A second writer queues for the lease instead of failing at startup.
+        acquire: wait

@@ -12,4 +12,8 @@ dependencyResolutionManagement {
 
 rootProject.name = "ringloom-examples-java"
 
-include("quickstart:receiver", "quickstart:sender", "verification")
+include("quickstart:receiver", "quickstart:sender")
+include("request-response:api", "request-response:quote-service", "request-response:quote-client")
+include("topics:api", "topics:publisher", "topics:subscriber")
+include("kv-store:api", "kv-store:writer", "kv-store:reader")
+include("verification")

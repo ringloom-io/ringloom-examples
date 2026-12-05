@@ -23,8 +23,12 @@ dependencies {
 }
 
 application {
-    // ringloom-java-bindings calls the bundled native library through the FFM API.
-    applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
+    applicationDefaultJvmArgs = listOf(
+        // ringloom-java-bindings calls the bundled native library through the FFM API.
+        "--enable-native-access=ALL-UNNAMED",
+        // The framework's KV runtime uses Agrona queues, which need jdk.internal.misc.Unsafe.
+        "--add-exports=java.base/jdk.internal.misc=ALL-UNNAMED",
+    )
 }
 
 tasks.named<JavaExec>("run") {
