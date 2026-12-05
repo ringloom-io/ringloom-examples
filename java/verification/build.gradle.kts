@@ -26,6 +26,10 @@ val samples = listOf(
     ":topics:subscriber",
     ":kv-store:writer",
     ":kv-store:reader",
+    ":partitioned-workers:ledger",
+    ":partitioned-workers:sender",
+    ":avaje:ticker",
+    ":avaje:monitor",
 )
 
 @Suppress("UNCHECKED_CAST")

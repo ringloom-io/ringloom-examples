@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+# storagePath and group must match broker.storage.path and broker.group.name.
+ringloom:
+  service:
+    name: ledger
+    storagePath: /tmp/ringloom-examples/storage
+    group: examples
+  # tag::execution[]
+  runtime:
+    messages:
+      execution:
+        mode: partitionedWorkers
+        partitioned:
+          workers: 4             # fixed for the runtime's lifetime
+          queueCapacity: 1024    # slots per worker queue
+          maxPayloadBytes: 256   # each slot holds a copy of the payload
+          backpressure: parkConsumer
+  # end::execution[]
+  serializers:
+    default: sbe

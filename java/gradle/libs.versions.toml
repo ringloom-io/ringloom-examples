@@ -4,6 +4,9 @@
 [versions]
 ringloom = "0.5.0"
 ringloomFramework = "0.1.0"
+avajeInject = "12.5"
+opentelemetry = "1.56.0"
+sbe = "1.37.1"
 slf4j = "2.0.17"
 junit = "6.0.3"
 
@@ -11,7 +14,15 @@ junit = "6.0.3"
 ringloomFrameworkCore = { module = "io.ringloom:ringloom-framework-core", version.ref = "ringloomFramework" }
 ringloomFrameworkYaml = { module = "io.ringloom:ringloom-framework-yaml", version.ref = "ringloomFramework" }
 ringloomFrameworkProcessor = { module = "io.ringloom:ringloom-framework-processor", version.ref = "ringloomFramework" }
+ringloomSerializerSbe = { module = "io.ringloom:ringloom-serializer-sbe", version.ref = "ringloomFramework" }
 ringloomSerializerFory = { module = "io.ringloom:ringloom-serializer-fory", version.ref = "ringloomFramework" }
+ringloomIocAvaje = { module = "io.ringloom:ringloom-ioc-avaje", version.ref = "ringloomFramework" }
+ringloomMetricsOpentelemetry = { module = "io.ringloom:ringloom-metrics-opentelemetry", version.ref = "ringloomFramework" }
+avajeInjectGenerator = { module = "io.avaje:avaje-inject-generator", version.ref = "avajeInject" }
+opentelemetryBom = { module = "io.opentelemetry:opentelemetry-bom", version.ref = "opentelemetry" }
+opentelemetrySdk = { module = "io.opentelemetry:opentelemetry-sdk" }
+opentelemetryExporterLogging = { module = "io.opentelemetry:opentelemetry-exporter-logging" }
+sbeTool = { module = "uk.co.real-logic:sbe-tool", version.ref = "sbe" }
 slf4jSimple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
 junitBom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junitJupiter = { module = "org.junit.jupiter:junit-jupiter" }

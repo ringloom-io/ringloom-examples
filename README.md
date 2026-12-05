@@ -30,6 +30,8 @@ order shown, each in its own terminal.
 | Request/response | `:request-response:quote-service:run`, `:request-response:quote-client:run` |
 | Persistent topics | `:topics:publisher:run`, `:topics:subscriber:run` |
 | Replicated KV store | `:kv-store:reader:run`, `:kv-store:writer:run` (run a second writer as a standby) |
+| Partitioned workers and SBE | `:partitioned-workers:ledger:run`, `:partitioned-workers:sender:run` |
+| Avaje DI, schedules and metrics | `:avaje:monitor:run`, `:avaje:ticker:run` |
 
 ## Zig samples
 
