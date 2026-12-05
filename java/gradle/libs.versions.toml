@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# One tested combination. The broker must come from the RingLoom release whose
+# Java bindings the framework depends on (framework 0.1.0 -> bindings 0.5.0).
+[versions]
+ringloom = "0.5.0"
+ringloomFramework = "0.1.0"
+slf4j = "2.0.17"
+junit = "6.0.3"
+
+[libraries]
+ringloomFrameworkCore = { module = "io.ringloom:ringloom-framework-core", version.ref = "ringloomFramework" }
+ringloomFrameworkYaml = { module = "io.ringloom:ringloom-framework-yaml", version.ref = "ringloomFramework" }
+ringloomFrameworkProcessor = { module = "io.ringloom:ringloom-framework-processor", version.ref = "ringloomFramework" }
+slf4jSimple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
+junitBom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junitJupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junitPlatformLauncher = { module = "org.junit.platform:junit-platform-launcher" }

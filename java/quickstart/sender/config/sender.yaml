@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# storagePath and group must match broker.storage.path and broker.group.name.
+ringloom:
+  service:
+    name: greeting-sender
+    storagePath: /tmp/ringloom-examples/storage
+    group: examples

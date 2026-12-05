@@ -1,0 +1,17 @@
+.{
+    .name = .ringloom_examples,
+    .version = "0.1.0",
+    .fingerprint = 0x41a3d5462195d518,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .ringloom = .{
+            .url = "https://github.com/ringloom-io/ringloom/archive/refs/tags/v0.5.0.tar.gz",
+            .hash = "ringloom_broker-0.0.0-Jm9PbKzuIgBE5PF1fnINaL9k7vhFuFv0OE7uuMmAI3Pr",
+        },
+        .ringloom_queue = .{
+            .url = "https://github.com/ringloom-io/ringloom-queue/archive/refs/tags/v0.2.2.tar.gz",
+            .hash = "ringloom_queue-0.0.0-EBSE_oumBQAvAm8YoxDIhRO0P3a0THwHBft36S-fdj_6",
+        },
+    },
+    .paths = .{ "build.zig", "build.zig.zon", "src", "config" },
+}
