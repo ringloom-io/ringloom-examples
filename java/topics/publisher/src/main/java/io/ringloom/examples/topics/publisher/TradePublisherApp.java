@@ -2,7 +2,6 @@
 package io.ringloom.examples.topics.publisher;
 
 import io.ringloom.examples.topics.Trade;
-import io.ringloom.examples.topics.TradeSerializers;
 import io.ringloom.framework.RingloomApplicationRunner;
 import io.ringloom.framework.RingloomBootstrap;
 import io.ringloom.framework.annotation.RingloomApplication;
@@ -24,9 +23,7 @@ public final class TradePublisherApp {
         Path config = Path.of(args.length > 0 ? args[0] : "config/trade-publisher.yaml");
         int count = args.length > 1 ? Integer.parseInt(args[1]) : 10;
         long firstId = args.length > 2 ? Long.parseLong(args[2]) : 1;
-        try (RingloomApplicationRunner app = RingloomBootstrap.fromYaml(config)
-                .serializerRegistry(TradeSerializers.registry())
-                .start()) {
+        try (RingloomApplicationRunner app = RingloomBootstrap.fromYaml(config).start()) {
             // tag::publish[]
             TradesPublisher trades = app.runtime().generatedClient(TradesPublisher.class);
             CountDownLatch pending = new CountDownLatch(count);

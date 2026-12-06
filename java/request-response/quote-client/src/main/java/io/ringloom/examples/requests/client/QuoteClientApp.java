@@ -12,9 +12,10 @@ import io.ringloom.framework.request.RingloomRequestException;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
+import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/** Requests one quote per symbol from a virtual thread, then exits. */
+/** Requests one quote per symbol concurrently on virtual threads, then exits. */
 @RingloomApplication(service = "quote-client")
 public final class QuoteClientApp {
     private static final List<String> SYMBOLS = List.of("AAPL", "MSFT", "NVDA", "EURUSD");
@@ -27,29 +28,27 @@ public final class QuoteClientApp {
             awaitService(runtime, "quote-service", Duration.ofSeconds(10));
             QuoteClient quotes = runtime.generatedClient(QuoteClient.class);
 
-            // Blocking requests park a virtual thread, not a platform thread, while they wait.
-            // Framework 0.1.0's serializer lookup is not safe for concurrent sends, so one
-            // virtual thread sends the requests in turn.
+            // Each blocking request parks its own virtual thread, not a platform thread, while waiting.
             AtomicInteger answered = new AtomicInteger();
             AtomicInteger failed = new AtomicInteger();
-            Thread requests = Thread.ofVirtual().start(() -> {
+            try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
                 for (String symbol : SYMBOLS) {
-                    try {
-                        Quote quote = quotes.requestQuote(new QuoteRequest(symbol, 100), RequestTimeout.ofMillis(2_000));
-                        System.out.printf("%s bid=%d ask=%d quote #%d%n",
-                                quote.symbol(), quote.bidCents(), quote.askCents(), quote.quoteId());
-                        answered.incrementAndGet();
-                    } catch (RingloomRequestException e) {
-                        // Timeouts and send failures arrive here with a RingloomStatus code.
-                        System.out.printf("%s failed: status=%d%n", symbol, e.status());
-                        failed.incrementAndGet();
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                        return;
-                    }
+                    executor.execute(() -> {
+                        try {
+                            Quote quote = quotes.requestQuote(new QuoteRequest(symbol, 100), RequestTimeout.ofMillis(2_000));
+                            System.out.printf("%s bid=%d ask=%d quote #%d%n",
+                                    quote.symbol(), quote.bidCents(), quote.askCents(), quote.quoteId());
+                            answered.incrementAndGet();
+                        } catch (RingloomRequestException e) {
+                            // Timeouts and send failures arrive here with a RingloomStatus code.
+                            System.out.printf("%s failed: status=%d%n", symbol, e.status());
+                            failed.incrementAndGet();
+                        } catch (InterruptedException e) {
+                            Thread.currentThread().interrupt();
+                        }
+                    });
                 }
-            });
-            requests.join();
+            }
             System.out.printf("quote-client: requests=%d answered=%d failed=%d%n",
                     SYMBOLS.size(), answered.get(), failed.get());
             // end::requests[]

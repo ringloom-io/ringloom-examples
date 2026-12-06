@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package io.ringloom.examples.avaje.monitor;
 
+import io.avaje.inject.External;
 import io.ringloom.framework.metrics.RingloomCounter;
 import io.ringloom.framework.metrics.RingloomMetrics;
 import jakarta.inject.Singleton;
@@ -11,13 +12,18 @@ import jakarta.inject.Singleton;
 public final class TickStats {
     static final String TICKS = "monitor.ticks";
 
+    private final RingloomMetrics metrics;
     private RingloomCounter ticks;
     private volatile long lastTick;
     private volatile boolean inOrder = true;
 
-    void record(long tick, RingloomMetrics metrics) {
+    TickStats(@External RingloomMetrics metrics) {
+        this.metrics = metrics;
+    }
+
+    void record(long tick) {
         if (ticks == null) {
-            ticks = metrics.registerCounter(TICKS);
+            ticks = metrics.registerCounter(TICKS); // the native registry exists once the runtime runs
         }
         inOrder &= tick == lastTick + 1;
         lastTick = tick;

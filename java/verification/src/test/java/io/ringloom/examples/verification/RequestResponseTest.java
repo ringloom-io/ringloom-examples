@@ -10,7 +10,7 @@ import java.util.TreeSet;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 
-/** Four blocking requests from a virtual thread; each must receive its own quote, in order. */
+/** Four concurrent blocking requests on virtual threads; each must receive its own quote. */
 class RequestResponseTest extends SampleTest {
     private static final List<String> SYMBOLS = List.of("AAPL", "MSFT", "NVDA", "EURUSD");
 

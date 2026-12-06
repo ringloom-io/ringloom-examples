@@ -27,7 +27,6 @@ public final class MonitorApp {
                         .meter(meterProvider.get("ringloom-examples-monitor"))
                         .metrics(app.runtime().metrics())
                         .build()) {
-            app.runtime().metrics().registerCounter(TickStats.TICKS);
             bridge.registerCounter(TickStats.TICKS);
             System.out.println("monitor ready");
             app.awaitShutdown();

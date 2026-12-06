@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # One tested combination. The broker must come from the RingLoom release whose
-# Java bindings the framework depends on (framework 0.1.0 -> bindings 0.5.0).
+# Java bindings the framework depends on (framework 0.1.1 -> bindings 0.5.0).
 [versions]
 ringloom = "0.5.0"
-ringloomFramework = "0.1.0"
+ringloomFramework = "0.1.1"
 avajeInject = "12.5"
 opentelemetry = "1.56.0"
 sbe = "1.37.1"

@@ -21,7 +21,7 @@ public final class TickHandlers {
 
     @RingloomHandler(templateId = 40)
     public int onTick(MemorySegment payload, MessageContext context) {
-        stats.record(payload.get(ValueLayout.JAVA_LONG, 0), context.runtime().metrics());
+        stats.record(payload.get(ValueLayout.JAVA_LONG, 0));
         return RingloomStatus.OK;
     }
 

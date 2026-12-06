@@ -6,7 +6,7 @@ guides quote.
 
 | Directory | Build | Uses |
 |---|---|---|
-| [`java/`](java/) | Gradle | RingLoom Framework for Java 0.1.0 from Maven Central, RingLoom 0.5.0 broker |
+| [`java/`](java/) | Gradle | RingLoom Framework for Java 0.1.1 from Maven Central, RingLoom 0.5.0 broker |
 | [`zig/`](zig/) | `zig build` | RingLoom 0.5.0 and RingLoom Queue 0.2.2 release tarballs |
 
 Requirements: Linux x86_64. JDK 25 for `java/`, Zig 0.17.1 for `zig/`. The first build
